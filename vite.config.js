@@ -1,9 +1,20 @@
-import { defineConfig } from 'vite'
+import { defineConfig } from 'vite';
+import laravel from 'laravel-vite-plugin';
 
 export default defineConfig({
-  preview: {
-    allowedHosts: [
-      'destination-analytics.onrender.com'
-    ]
-  }
-})
+    plugins: [
+        laravel({
+            input: [
+                'resources/css/app.css',
+                'resources/js/app.js',
+            ],
+            refresh: true,
+        }),
+    ],
+
+    preview: {
+        allowedHosts: [
+            'destination-analytics.onrender.com'
+        ]
+    }
+});
